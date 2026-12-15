@@ -139,7 +139,7 @@ void setup() {
   auto cfg = M5.config();
   M5.begin(cfg);
   M5.Display.setRotation(1);
-  M5.Display.setFont(&fonts::lgfxJapanGothic);
+  M5.Display.setFont(&lgfx::fonts::lgfxJapanGothic);
 
   if (!LittleFS.begin(true)) {
     M5.Display.println("LittleFS error");
