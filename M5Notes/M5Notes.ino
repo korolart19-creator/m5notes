@@ -7,8 +7,8 @@
 const char* AP_SSID = "M5Notes";
 const char* AP_PASS = "12345678";
 const char* FILE_PATH = "/note.txt";
-const int CHARS_PER_PAGE = 120;
-const char* FW_VERSION = "1.1";
+const int CHARS_PER_PAGE = 90;
+const char* FW_VERSION = "1.2";
 
 WebServer server(80);
 String pageText;
@@ -139,7 +139,7 @@ void setup() {
   auto cfg = M5.config();
   M5.begin(cfg);
   M5.Display.setRotation(1);
-  M5.Display.setFont(&fonts::Font2);
+  M5.Display.setFont(&fonts::lgfxJapanGothic);
 
   if (!LittleFS.begin(true)) {
     M5.Display.println("LittleFS error");
