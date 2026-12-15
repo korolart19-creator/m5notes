@@ -1,0 +1,17 @@
+name: build
+on: [workflow_dispatch, push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v1
+      - run: |
+          arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core install esp32:esp32 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli lib install "M5Unified"
+          arduino-cli compile --fqbn esp32:esp32:esp32s3 --output-dir out M5Notes
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: out/*.bin
